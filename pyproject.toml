@@ -1,0 +1,15 @@
+[project]
+name = "taskflow"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "flask==3.1.2",
+    "mysql-connector-python==9.5.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff==0.14.10",
+    "selenium>=4.54.0",
+]
