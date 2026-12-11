@@ -99,11 +99,37 @@ pipeline {
         }
 
         success {
-            echo 'TaskFlow CI/CD Pipeline completed successfully!'
+            emailext(
+                to: 'mominahmad3u17@gmail.com',
+                subject: "SUCCESS: TaskFlow Build #${BUILD_NUMBER}",
+                body: """
+                    <h2>TaskFlow CI/CD Pipeline Successful</h2>
+                    <p><b>Build Number:</b> #${BUILD_NUMBER}</p>
+                    <p><b>Status:</b> SUCCESS</p>
+                    <p><b>Jenkins Build URL:</b> <a href="${BUILD_URL}">${BUILD_URL}</a></p>
+                    <p>All pipeline stages completed successfully.</p>
+                    <p>The Selenium JUnit test report is attached.</p>
+                """,
+                mimeType: 'text/html',
+                attachmentsPattern: 'test-results/report.xml'
+            )
         }
 
         failure {
-            echo 'TaskFlow CI/CD Pipeline failed. Check the console output.'
+            emailext(
+                to: 'YOUR_GMAIL_ADDRESS',
+                subject: "FAILURE: TaskFlow Build #${BUILD_NUMBER}",
+                body: """
+                    <h2>TaskFlow CI/CD Pipeline Failed</h2>
+                    <p><b>Build Number:</b> #${BUILD_NUMBER}</p>
+                    <p><b>Status:</b> FAILURE</p>
+                    <p><b>Jenkins Build URL:</b> <a href="${BUILD_URL}">${BUILD_URL}</a></p>
+                    <p>Please check the Jenkins Console Output to identify the failure.</p>
+                    <p>The Selenium JUnit test report is attached if available.</p>
+                """,
+                mimeType: 'text/html',
+                attachmentsPattern: 'test-results/report.xml'
+            )
         }
     }
 }
