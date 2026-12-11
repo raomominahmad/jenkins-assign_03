@@ -16,8 +16,8 @@ pipeline {
         stage('Prepare Environment') {
             steps {
                 withCredentials([
-                    string(credentialsId: 'taskflow-mysql-root-password', variable: 'MYSQL_ROOT_PASSWORD'),
-                    string(credentialsId: 'taskflow-mysql-password', variable: 'MYSQL_PASSWORD')
+                    string(credentialsId: 'MYSQL_ROOT_PASSWORD', variable: 'MYSQL_ROOT_PASSWORD'),
+                    string(credentialsId: 'MYSQL_PASSWORD', variable: 'MYSQL_PASSWORD')
                 ]) {
                     sh '''
                         umask 077
@@ -107,3 +107,4 @@ pipeline {
         }
     }
 }
+
